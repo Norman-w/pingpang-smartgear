@@ -28,7 +28,7 @@ machine = profile("machine", "Bambu Lab X1 Carbon 0.6 nozzle")
 material = profile("filament", "Generic PETG HF @BBL X1 0.6 nozzle")
 process = profile("process", "0.24mm Standard @BBL X1C 0.6 nozzle")
 material.update(filament_colour=["#171717"])
-process.update(
+overrides = dict(
     wall_loops="4",
     top_shell_layers="5",
     bottom_shell_layers="5",
@@ -42,6 +42,7 @@ process.update(
     curr_bed_type="Textured PEI Plate",
     print_sequence="by layer",
 )
+process.update(overrides)
 with tempfile.TemporaryDirectory() as folder:
     tmp = Path(folder)
     for key, preset in [
@@ -85,6 +86,20 @@ with tempfile.TemporaryDirectory() as folder:
             "lid.stl",
         ]
     )
+    # Studio only restores process overrides marked as different from the system preset.
+    key = "Metadata/project_settings.config"
+    with zipfile.ZipFile(project) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+    cfg = json.loads(files[key])
+    cfg["different_settings_to_system"] = [
+        ";".join(sorted(set(overrides) - {"curr_bed_type", "print_sequence"})),
+        "filament_colour",
+        "",
+    ]
+    files[key] = json.dumps(cfg).encode()
+    with zipfile.ZipFile(project, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        for name, data in files.items():
+            z.writestr(name, data)
     run(["--arrange", "0", "--slice", "1", "--export-3mf", sliced, project])
     with zipfile.ZipFile(sliced) as z:
         cfg = json.loads(z.read("Metadata/project_settings.config"))
