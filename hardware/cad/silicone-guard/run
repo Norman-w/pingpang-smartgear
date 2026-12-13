@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+uv run --python 3.12 --with trimesh==5.2.5 --with manifold3d==4.0.0 --with numpy==2.5.5 --with shapely==2.2.0 python build.py
