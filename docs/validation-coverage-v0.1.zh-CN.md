@@ -2,7 +2,7 @@
 
 > 当前硬件主线已经切换为用户指定的 M6 十路光电器件阵列 + 10×56×216 mm PETG 长条主体 + 后盖 x 背面中央加厚 1/4-20 boss + 竖直采购球头；商品球头上端固定螺纹为 1/4-20 外牙，下端默认选择 M8×1.25 外牙直接进入固定网柱上段中心攻丝座；斜立柱由 z=16…230.5 mm 下段和 z=230.5…260.5 mm 顶部 30 mm 上段组成，四枚普通盘头/低矮圆头 M3×40 连接，网布/圆柱功能区仍到 z=168.5 mm。本文中保留的 STG-120ML、旧版 10 路/10 mm、梳齿条和自制三轴载台描述只作为历史资料，不代表当前 M6 器件或机械接口。机械、采购和接口判断以 `docs/m6-optical-array-design-v0.1.zh-CN.md`、`docs/m6-aluminum-machining-spec-v0.1.zh-CN.md` 和 `hardware/cad/net_stand.scad` 为准。
 
-本文把 [`validation-matrix.zh-CN.md`](validation-matrix.zh-CN.md) 的每一项映射到当前可复核的代码或现场证据。这里的“主机覆盖”只证明业务逻辑、时间边界或数据契约；它不替代传感器、球网、打印件、最终 PCB 和真实 App 的现场记录。
+本文把 [`validation-matrix.zh-CN.md`](validation-matrix.zh-CN.md) 中当前网高现场验收表的每一项映射到可复核的代码或现场证据。这里的“主机覆盖”只证明业务逻辑、时间边界或数据契约；它不替代传感器、球网、打印件、最终 PCB 和真实 App 的现场记录。扩展里程碑 `SB-01` 不并入本文件所对应的 19 项 `M/B/S/T/E` 现场记录 schema，其任务和第一阶段证据边界见 [`smart-ball-motion-tracking-v0.1/README.zh-CN.md`](smart-ball-motion-tracking-v0.1/README.zh-CN.md)。
 
 ## 1. 软件/主机证据
 

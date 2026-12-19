@@ -49,6 +49,7 @@ software/   标定工具、调试界面和训练/比赛数据接口
 - [Atopile 系统接口合同](hardware/electronics/atopile/README.zh-CN.md)
 - [系统机械—电气接口合同](hardware/electronics/system-packaging-v0.2.zh-CN.md)
 - [M6 阵列设计说明](docs/m6-optical-array-design-v0.1.zh-CN.md)
+- [智能球/运动追踪里程碑 v0.1](docs/smart-ball-motion-tracking-v0.1/README.zh-CN.md)
 - [首样采购与装配清单](hardware/first-article-bom.zh-CN.md)
 
 ## 设计原则
